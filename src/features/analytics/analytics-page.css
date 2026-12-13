@@ -1,0 +1,48 @@
+.ja-analytics-period {
+  min-inline-size: 0;
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+}
+.ja-analytics-period legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ja-analytics-period > div {
+  display: flex;
+  gap: 6px;
+}
+.ja-analytics-period .ja-choice-option {
+  flex: 0 1 82px;
+}
+.ja-analytics-content {
+  container-type: inline-size;
+}
+.ja-analytics-content[aria-busy='true'] {
+  opacity: 0.5;
+}
+.ja-analytics-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.ja-analytics-grid > .ja-card {
+  min-width: 0;
+  margin-bottom: 0;
+}
+.ja-audit-charts > :first-child {
+  grid-column: 1 / -1;
+}
+.ja-dashboard-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 6px 12px;
+}
+@container (width >= 800px) {
+  .ja-analytics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

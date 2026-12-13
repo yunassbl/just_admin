@@ -1,0 +1,436 @@
+:root {
+  --ja-chart-1: #2a78d6;
+  --ja-chart-2: #eb6834;
+  --ja-chart-3: #1baf7a;
+  --ja-chart-4: #eda100;
+  --ja-chart-critical: #d03b3b;
+}
+
+:root[data-theme='dark'] {
+  --ja-chart-1: #3987e5;
+  --ja-chart-2: #d95926;
+  --ja-chart-3: #199e70;
+  --ja-chart-4: #c98500;
+}
+
+.ja-chart-card {
+  min-width: 0;
+  margin-bottom: 0;
+  container-type: inline-size;
+  --ja-chart-mark: var(--ja-chart-1);
+}
+
+.ja-chart-card [data-chart-color='2'] {
+  --ja-chart-mark: var(--ja-chart-2);
+}
+
+.ja-chart-card [data-chart-color='3'] {
+  --ja-chart-mark: var(--ja-chart-3);
+}
+
+.ja-chart-card [data-chart-color='4'] {
+  --ja-chart-mark: var(--ja-chart-4);
+}
+
+.ja-chart-card [data-chart-color='critical'] {
+  --ja-chart-mark: var(--ja-chart-critical);
+}
+
+.ja-chart-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 8px 16px;
+  margin-bottom: 18px;
+}
+
+.ja-chart-heading > div {
+  flex: 1 1 158px;
+  min-width: 0;
+}
+
+.ja-chart-card .ja-chart-heading h2 {
+  margin: 0 0 4px;
+}
+
+.ja-chart-heading p {
+  margin: 0;
+  color: var(--ja-text-muted);
+  font-size: 13px;
+}
+
+.ja-app .ja-chart-heading button {
+  min-height: 32px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+
+.ja-chart-plot {
+  position: relative;
+  min-width: 0;
+  border-radius: 7px;
+  scroll-margin-block: calc(var(--ja-topbar-height) + 20px) 20px;
+}
+
+.ja-chart-time svg {
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+  font-variant-numeric: tabular-nums;
+}
+
+.ja-chart-axis {
+  fill: var(--ja-text-muted);
+  font-size: 12px;
+}
+
+.ja-chart-axis line {
+  stroke: var(--ja-border-divider);
+  stroke-width: 1px;
+}
+
+.ja-chart-guide {
+  stroke: var(--ja-border-control);
+  stroke-width: 1px;
+  stroke-dasharray: 3 3;
+}
+
+.ja-chart-line {
+  fill: none;
+  stroke: var(--ja-chart-mark);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ja-chart-point {
+  fill: var(--ja-surface);
+  stroke: var(--ja-chart-mark);
+  stroke-width: 2px;
+}
+
+.ja-chart-mark {
+  fill: var(--ja-chart-mark);
+}
+
+.ja-chart-direct-label {
+  fill: var(--ja-text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ja-chart-tooltip-slot {
+  min-height: 38px;
+  padding-top: 8px;
+}
+
+.ja-chart-tooltip {
+  width: fit-content;
+  max-width: 100%;
+  margin: 0;
+  padding: 6px 10px;
+  border: 1px solid var(--ja-border-divider);
+  border-radius: 6px;
+  background: var(--ja-surface-subtle);
+  color: var(--ja-text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ja-chart-tooltip strong {
+  color: var(--ja-text);
+  font-weight: 600;
+}
+
+.ja-chart-legend,
+.ja-chart-bars {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.ja-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding-top: 8px;
+  color: var(--ja-text-muted);
+  font-size: 12px;
+}
+
+.ja-chart-legend[data-proportion] {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@container (width < 300px) {
+  .ja-chart-legend[data-proportion] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ja-chart-legend li,
+.ja-chart-overflow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ja-chart-legend li > span,
+.ja-chart-overflow > span {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border-radius: 3px;
+  font: 700 11px/1 system-ui, sans-serif;
+}
+
+.ja-chart-legend li > span {
+  background: var(--ja-chart-mark);
+  color: #fff;
+}
+
+.ja-chart-overflow {
+  margin-inline-start: 6px;
+  color: var(--ja-danger);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.ja-chart-overflow > span {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.ja-chart-segments {
+  display: flex;
+  gap: 2px;
+  margin-top: 22px;
+}
+
+.ja-chart-segment {
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  place-items: center;
+  flex: 0 0 0;
+  min-width: 0;
+  height: 34px;
+  border-radius: 4px;
+  background: var(--ja-chart-mark);
+}
+
+.ja-chart-segment[data-current] {
+  outline: 2px solid var(--ja-focus);
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+.ja-chart-segment-value {
+  display: none;
+  white-space: nowrap;
+  padding: 3px 5px;
+  border-radius: 4px;
+  background: var(--ja-surface);
+  color: var(--ja-text);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@container (width >= 106px) {
+  .ja-chart-segment-value {
+    display: block;
+  }
+}
+
+.ja-chart-bars {
+  display: grid;
+  gap: 2px;
+}
+
+.ja-chart-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 24%) minmax(0, 1fr) minmax(12ch, 29%);
+  gap: 4px 10px;
+  align-items: center;
+  min-height: 33px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.ja-chart-bar[data-current] {
+  background: var(--ja-surface-subtle);
+}
+
+.ja-chart-bar.is-ranked {
+  grid-template-columns: minmax(0, 24%) minmax(0, 1fr);
+}
+
+.ja-chart-bar-extent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ja-chart-bar-extent > :is(.ja-chart-meter, .ja-chart-bar-remainder) {
+  flex-basis: 0;
+  min-width: 0;
+}
+
+.ja-app .ja-chart-bar a {
+  display: inline-block;
+  min-height: 24px;
+  padding-block: 2px;
+  color: var(--ja-link);
+}
+
+.ja-chart-bar strong {
+  text-align: end;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ja-chart-bar-extent strong {
+  flex: 0 0 max(11ch, 29%);
+  text-align: start;
+}
+
+.ja-chart-mono {
+  font-family: ui-monospace, monospace;
+}
+
+.ja-chart-row-code,
+.ja-chart-gauge-note {
+  display: block;
+  color: var(--ja-text-muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+.ja-chart-gauge-note .ja-chart-overflow {
+  margin-inline-start: 0;
+}
+
+.ja-chart-meter {
+  display: block;
+  height: 12px;
+}
+
+.ja-chart-meter.is-gauge {
+  border-radius: 4px;
+  background: var(--ja-surface-subtle);
+}
+
+.ja-chart-meter > span {
+  display: block;
+  inline-size: 100%;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background: var(--ja-chart-mark);
+}
+
+.ja-chart-bar[data-current] .ja-chart-meter.is-gauge {
+  background: var(--ja-surface);
+}
+
+@container (width < 342px) {
+  .ja-chart-bar,
+  .ja-chart-bar.is-ranked {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 48%);
+    padding-block: 6px;
+  }
+  .ja-chart-meter {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .ja-chart-bar strong {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: end;
+  }
+  .ja-chart-bar-extent {
+    display: contents;
+  }
+  .ja-chart-bar-remainder {
+    display: none;
+  }
+}
+
+.ja-chart-table {
+  margin-top: 16px;
+  border: 1px solid var(--ja-border-divider);
+  border-radius: 7px;
+}
+
+.ja-app .ja-chart-table table {
+  table-layout: fixed;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.ja-app .ja-chart-table :is(th, td) {
+  padding: 8px;
+  white-space: normal;
+}
+
+.ja-app .ja-chart-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.ja-chart-empty {
+  display: grid;
+  min-height: 148px;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: 16px;
+  color: var(--ja-text-muted);
+  text-align: center;
+}
+
+.ja-chart-empty p {
+  margin: 0;
+}
+
+@media (forced-colors: active) {
+  .ja-chart-axis,
+  .ja-chart-direct-label {
+    fill: CanvasText;
+  }
+  .ja-chart-line,
+  .ja-chart-point,
+  .ja-chart-axis line,
+  .ja-chart-guide {
+    stroke: CanvasText;
+  }
+  .ja-chart-mark {
+    fill: Canvas;
+    stroke: CanvasText;
+    stroke-width: 1px;
+  }
+  .ja-chart-mark[data-chart-color='critical'] {
+    fill: Highlight;
+  }
+  .ja-chart-segment,
+  .ja-chart-legend li > span,
+  .ja-chart-meter > span,
+  .ja-chart-meter.is-gauge {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+  .ja-chart-segment-value {
+    border: 1px solid CanvasText;
+  }
+  .ja-chart-segment[data-current],
+  .ja-chart-bar[data-current] {
+    outline: 2px solid Highlight;
+  }
+  .ja-chart-legend li > span[data-chart-color='critical'] {
+    color: CanvasText;
+  }
+}

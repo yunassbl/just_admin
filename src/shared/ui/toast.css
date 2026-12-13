@@ -1,0 +1,68 @@
+.ja-toast-stack {
+  position: fixed;
+  top: calc(var(--ja-topbar-height) + 12px);
+  inset-inline: 0;
+  z-index: 60;
+  display: grid;
+  gap: 8px;
+  width: min(440px, calc(100% - 24px));
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.ja-toast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--ja-info-text);
+  border-radius: 9px;
+  background: var(--ja-surface);
+  color: var(--ja-info-text);
+  box-shadow: var(--ja-shadow-sticky);
+  font: 14px/1.5 NotoSans, system-ui, sans-serif;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+
+.ja-toast p {
+  margin: 0;
+  color: var(--ja-text);
+}
+.ja-toast:is([data-kind='deleted'], [data-kind='error']) {
+  border-color: var(--ja-danger);
+  background: var(--ja-danger-soft);
+  color: var(--ja-danger);
+}
+.ja-toast:is([data-kind='deleted'], [data-kind='error']) :is(p, button) {
+  color: inherit;
+}
+.ja-toast-message > span {
+  display: block;
+}
+
+.ja-toast-close {
+  display: grid;
+  align-self: start;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ja-text);
+  font: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.ja-toast-close:hover {
+  background: var(--ja-surface-subtle);
+}
+
+.ja-toast-close:focus-visible {
+  outline: 3px solid var(--ja-focus);
+  outline-offset: 1px;
+}

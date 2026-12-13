@@ -1,0 +1,139 @@
+.ja-theme-fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ja-theme-fieldset legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ja-theme-fieldset + .ja-theme-fieldset {
+  margin-top: 24px;
+}
+
+.ja-theme-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ja-theme-options > .ja-theme-option {
+  display: flex;
+  margin: 0;
+  cursor: pointer;
+}
+
+.ja-theme-option-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: start;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--ja-border-card);
+  border-radius: 10px;
+  background: var(--ja-surface);
+}
+
+.ja-theme-option-body:hover {
+  background: var(--ja-surface-subtle);
+}
+
+.ja-theme-option input:checked + .ja-theme-option-body {
+  border-color: var(--ja-primary);
+  background: var(--ja-primary-soft);
+}
+
+.ja-theme-option input:focus-visible + .ja-theme-option-body {
+  outline: 3px solid var(--ja-focus);
+  outline-offset: 3px;
+}
+
+.ja-theme-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--ja-text-muted);
+}
+
+.ja-theme-selected {
+  width: 18px;
+  height: 18px;
+  visibility: hidden;
+  color: var(--ja-info-text);
+}
+
+.ja-theme-option input:checked + .ja-theme-option-body .ja-theme-selected {
+  visibility: visible;
+}
+
+.ja-theme-option-copy {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 3px;
+}
+
+.ja-theme-option-copy strong {
+  font-size: 14px;
+}
+
+.ja-theme-storage {
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+
+.ja-preference-options.is-pair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ja-preference-options .ja-theme-option-body {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+
+.ja-preference-options .ja-theme-selected {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 767px) {
+  .ja-theme-options:not(.ja-preference-options) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ja-theme-option-body {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    min-height: 44px;
+  }
+
+  .ja-theme-option-copy {
+    grid-area: 1 / 2;
+  }
+}
+
+.ja-demo-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: end;
+  gap: 16px 24px;
+}
+.ja-demo-settings > div {
+  flex: 1 1 min(100%, 26rem);
+}
+.ja-demo-settings h2 {
+  margin-bottom: 8px;
+}
+.ja-demo-settings p {
+  margin: 0;
+}

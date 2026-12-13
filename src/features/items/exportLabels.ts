@@ -1,0 +1,22 @@
+export const exportLabels = {
+  action: 'CSV 내보내기',
+  title: '메뉴명1 내보내기',
+  scopeHint: '페이지·행 선택은 적용되지 않아요.',
+  resultsPrefix: '현재 검색 결과',
+  allResults: '전체',
+  exportHint: 'CSV 파일로 내보냅니다.',
+  reason: '다운로드 사유',
+  reasonPlaceholder: '예: 월간 정산 확인',
+  reasonHint: '사유를 1~30자로 입력해 주세요.',
+  create: '내보내기 시작',
+  retry: '다시 시도',
+  retryStatus: '상태 다시 확인',
+  retryDownload: '다운로드 다시 시도',
+  creating: '내보내기 작업을 만들고 있습니다.',
+  preparing: 'CSV 파일을 준비하고 있습니다.',
+  downloading: 'CSV 파일을 내려받고 있습니다.',
+  complete: '다운로드를 시작했습니다.',
+  failed: '내보내기 작업을 완료하지 못했습니다. 다시 시도해 주세요.',
+  expired:
+    '내보내기 작업이 만료되었거나 정리되었습니다. 사유를 확인하고 다시 요청해 주세요.',
+};

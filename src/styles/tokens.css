@@ -1,0 +1,359 @@
+/* Shared color roles; theme overrides can replace these values. */
+:root {
+  --ja-topbar-height: 76px;
+  --ja-control-height: 40px;
+  --ja-field-height: 44px;
+  --ja-canvas: #eef2f7;
+  --ja-surface: #fff;
+  --ja-surface-subtle: #f3f6fa;
+  --ja-table-band: #f8fafc;
+  --ja-progress-track: #e3ebf5;
+  --ja-table-head-band: #edf2f8;
+  --ja-table-row-hover: #eff4fd;
+  --ja-field-bg: var(--ja-surface-subtle);
+  --ja-text: #24324b;
+  --ja-text-muted: #53647d;
+  --ja-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2353647d' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ja-select-disabled-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%2353647d' stroke-opacity='.55' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ja-primary: #2c62f6;
+  --ja-link: #214dc2;
+  --ja-primary-soft: #eaf0ff;
+  --ja-info-text: #214dc2;
+  --ja-on-primary: #fff;
+  --ja-focus: #315fc4;
+  --ja-focus-inverse: #c1d3ff;
+  --ja-border-control: #7b889d;
+  --ja-border-button: #b1bfd1;
+  --ja-border-card: #c4cfde;
+  --ja-border-divider: #d5ddea;
+  --ja-danger: #a42738;
+  --ja-danger-soft: #fff1f2;
+  --ja-warning: #8a4b0f;
+  --ja-warning-soft: #fff1df;
+  --ja-neutral: #53647d;
+  --ja-neutral-soft: #eef1f6;
+  --ja-pending: #6550ad;
+  --ja-pending-soft: #f2eefe;
+  --ja-sidebar-bg: #1b2a4e;
+  --ja-sidebar-text: #d6e0f1;
+  --ja-sidebar-muted: #9fb1cc;
+  --ja-sidebar-hover: #253b62;
+  --ja-story-bg: #192b50;
+  --ja-story-text: #f3f6ff;
+  --ja-story-muted: #a9bad6;
+  --ja-story-accent: #8dabff;
+  --ja-story-gradient-start: #3c5680;
+  --ja-story-gradient-end: #263d63;
+  --ja-story-border: #5575a4;
+  --ja-overlay: #14213a80;
+  --ja-shadow-card: 0 5px 18px #24355312;
+  --ja-shadow-sticky: 0 4px 18px #24355315;
+  --ja-shadow-floating: 0 8px 24px #182c5030;
+  --ja-shadow-dialog: 0 24px 80px #14213a40;
+  --ja-shadow-table: -5px 0 8px #2435530d;
+}
+
+:root[data-theme='dark'] {
+  --ja-canvas: #0f1725;
+  --ja-surface: #182336;
+  --ja-surface-subtle: #202e43;
+  --ja-table-band: #1c293d;
+  --ja-progress-track: #101b2d;
+  --ja-table-head-band: #26354b;
+  --ja-table-row-hover: #25324c;
+  --ja-field-bg: var(--ja-canvas);
+  --ja-text: #e6edf8;
+  --ja-text-muted: #a7b6ce;
+  --ja-select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23a7b6ce' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ja-select-disabled-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23a7b6ce' stroke-opacity='.55' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --ja-primary: #3e64d7;
+  --ja-link: #a5c1ff;
+  --ja-primary-soft: #22365c;
+  --ja-info-text: #a5c1ff;
+  --ja-on-primary: #fff;
+  --ja-focus: #a6c2ff;
+  --ja-focus-inverse: #c1d3ff;
+  --ja-border-control: #7e92b0;
+  --ja-border-button: #526681;
+  --ja-border-card: #3f506a;
+  --ja-border-divider: #35475f;
+  --ja-danger: #ffa9b2;
+  --ja-danger-soft: #4b2631;
+  --ja-warning: #ffd093;
+  --ja-warning-soft: #45331f;
+  --ja-neutral: #bbc8dc;
+  --ja-neutral-soft: #2a3850;
+  --ja-pending: #cdb9ff;
+  --ja-pending-soft: #352b50;
+  --ja-sidebar-bg: #0c1320;
+  --ja-sidebar-text: #d7e2f3;
+  --ja-sidebar-muted: #9eb1ce;
+  --ja-sidebar-hover: #1f304a;
+  --ja-story-bg: #111d31;
+  --ja-story-text: #f3f6ff;
+  --ja-story-muted: #afc0da;
+  --ja-story-accent: #9bbaff;
+  --ja-story-gradient-start: #213c60;
+  --ja-story-gradient-end: #142640;
+  --ja-story-border: #546f98;
+  --ja-overlay: #030914b3;
+  --ja-shadow-card: 0 5px 18px #00000033;
+  --ja-shadow-sticky: 0 4px 18px #0000004d;
+  --ja-shadow-floating: 0 8px 24px #00000066;
+  --ja-shadow-dialog: 0 24px 80px #00000080;
+  --ja-shadow-table: -5px 0 8px #0000004d;
+}
+
+html,
+body {
+  background: var(--ja-canvas);
+  color: var(--ja-text);
+}
+
+.ja-app,
+.ja-login,
+.ja-password,
+.ja-dialog {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.ja-app,
+.ja-login,
+.ja-password {
+  font-family: NotoSans, system-ui, sans-serif;
+  color: var(--ja-text);
+  background: var(--ja-canvas);
+  min-height: 100vh;
+  font-size: 14px;
+}
+.ja-app *,
+.ja-login *,
+.ja-password * {
+  box-sizing: border-box;
+}
+.ja-app a,
+.ja-login a {
+  color: inherit;
+  text-decoration: none;
+}
+.ja-app button,
+.ja-login button,
+.ja-password button {
+  border: 1px solid var(--ja-border-button);
+  border-radius: 7px;
+  padding: 9px 14px;
+  color: inherit;
+  background: var(--ja-surface);
+  cursor: pointer;
+  font: inherit;
+}
+.ja-app button:disabled,
+.ja-login button:disabled,
+.ja-password button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.ja-app :is(a, button, input, select, textarea, [tabindex='0']):focus-visible,
+.ja-app .ja-error[tabindex='-1']:focus-visible,
+.ja-login :is(a, button, input, select, textarea):focus-visible,
+.ja-password :is(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid var(--ja-focus);
+  outline-offset: 3px;
+}
+:is(.ja-app, .ja-login, .ja-password, .ja-dialog)
+  :where(
+    input:not(
+        [type='checkbox'],
+        [type='radio'],
+        [type='file'],
+        [type='hidden']
+      ),
+    select,
+    textarea
+  ) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--ja-border-control);
+  border-radius: 7px;
+  padding: 8px 12px;
+  font: inherit;
+  background: var(--ja-field-bg);
+  color: inherit;
+}
+:is(.ja-app, .ja-login, .ja-password, .ja-dialog)
+  :where(
+    input:not(
+        [type='checkbox'],
+        [type='radio'],
+        [type='file'],
+        [type='hidden']
+      ),
+    select
+  ) {
+  height: var(--ja-field-height);
+}
+:is(.ja-app, .ja-login, .ja-password, .ja-dialog)
+  :where(
+    input:not(
+        [type='checkbox'],
+        [type='radio'],
+        [type='file'],
+        [type='hidden']
+      ),
+    select,
+    textarea
+  ):disabled {
+  border-style: dashed;
+  background: var(--ja-canvas);
+  color: var(--ja-text-muted);
+}
+:is(.ja-app, .ja-login, .ja-password, .ja-dialog)
+  select:not([multiple], [size]) {
+  --ja-select-indicator: var(--ja-select-arrow);
+  appearance: none;
+  padding-inline: 12px 40px;
+  background-image: var(--ja-select-indicator);
+  background-position: right 12px center;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+}
+:is(.ja-app, .ja-login, .ja-password, .ja-dialog)
+  select:not([multiple], [size]):disabled {
+  --ja-select-indicator: var(--ja-select-disabled-arrow);
+}
+@media (forced-colors: active) {
+  :is(.ja-app, .ja-login, .ja-password, .ja-dialog)
+    select:not([multiple], [size]) {
+    appearance: auto;
+    padding-inline-end: 12px;
+    background-image: none;
+  }
+}
+:is(.ja-app, .ja-login, .ja-password, .ja-dialog)
+  :is(input, textarea, select)[aria-invalid='true'] {
+  border-color: var(--ja-danger);
+}
+:is(.ja-app, .ja-login, .ja-password, .ja-dialog)
+  :is(
+    input:not(
+        [type='checkbox'],
+        [type='radio'],
+        [type='file'],
+        [type='hidden']
+      ),
+    select,
+    textarea
+  ):focus-visible {
+  outline-offset: 1px;
+}
+.ja-app :is(input, textarea)::placeholder,
+.ja-login input::placeholder,
+.ja-password input::placeholder,
+.ja-dialog :is(input, textarea)::placeholder {
+  color: var(--ja-text-muted);
+  opacity: 1;
+}
+.ja-app label,
+.ja-login label,
+.ja-password label {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 13px;
+}
+:is(.ja-login, .ja-password) label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.ja-primary {
+  color: var(--ja-on-primary) !important;
+  background: var(--ja-primary) !important;
+  border-color: var(--ja-primary) !important;
+}
+:is(.ja-app, .ja-dialog) button.ja-danger {
+  color: var(--ja-danger);
+  background: var(--ja-danger-soft);
+  border-color: var(--ja-danger);
+}
+.ja-badge {
+  display: inline-block;
+  color: var(--ja-info-text);
+  background: var(--ja-primary-soft);
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.ja-badge-latin,
+.ja-badge.ja-audit-method {
+  letter-spacing: 0.1em;
+}
+.ja-muted {
+  color: var(--ja-text-muted);
+  line-height: 1.7;
+}
+.ja-eyebrow {
+  font-size: 10px;
+  color: var(--ja-text-muted);
+  letter-spacing: 0.2em;
+  font-weight: 700;
+}
+.ja-eyebrow-menu {
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+.ja-error {
+  color: var(--ja-danger);
+  background: var(--ja-danger-soft);
+  border-radius: 7px;
+  padding: 12px;
+  line-height: 1.7;
+}
+.ja-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.ja-brand span {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: var(--ja-on-primary);
+  background: var(--ja-primary);
+  font-size: 14px;
+  letter-spacing: -1px;
+}
+
+.ja-sr-only,
+.ja-app .ja-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ja-loading {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: var(--ja-canvas);
+  color: var(--ja-text);
+  font: 14px NotoSans, system-ui, sans-serif;
+}

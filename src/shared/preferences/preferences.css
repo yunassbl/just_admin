@@ -1,0 +1,15 @@
+.ja-app[data-table-density='compact'] table :is(td, th) {
+  padding-block: 8px;
+}
+
+.ja-app[data-table-density='compact'] table :is(a[href], .ja-sort-button) {
+  display: inline-flex;
+  align-items: center;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+.ja-app[data-table-density='compact'] table input[type='checkbox'] {
+  width: 24px;
+  height: 24px;
+}

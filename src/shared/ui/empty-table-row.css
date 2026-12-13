@@ -1,0 +1,35 @@
+.ja-table-scroll:has(> table > tbody > .ja-empty-row) {
+  container-type: inline-size;
+}
+
+.ja-app table > tbody > .ja-empty-row > td {
+  padding: 0;
+  white-space: normal;
+}
+
+.ja-empty-content {
+  position: sticky;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  inline-size: min(100%, 100cqi);
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 32px 16px;
+  color: var(--ja-text-muted);
+  text-align: center;
+}
+
+.ja-empty-content p {
+  margin: 0;
+}
+
+.ja-empty-content .ja-empty-title {
+  color: var(--ja-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ja-empty-content > :is(button, .ja-button) {
+  margin-top: 4px;
+}

@@ -1,0 +1,151 @@
+.ja-results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ja-results-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ja-results-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.ja-results-total {
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--ja-surface-subtle);
+  color: var(--ja-text-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ja-results-selection {
+  color: var(--ja-info-text);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.ja-bulk-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.ja-app .ja-bulk-tools label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ja-app .ja-list-select {
+  width: auto;
+  min-width: 120px;
+  max-width: 100%;
+  height: var(--ja-control-height);
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.ja-app .ja-bulk-tools .ja-list-select {
+  width: 5.75rem;
+  min-width: 0;
+}
+
+.ja-app :is(.ja-bulk-tools, .ja-page-controls) button {
+  min-height: var(--ja-control-height);
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.ja-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 22px;
+  font-size: 13px;
+  container-type: inline-size;
+}
+
+.ja-page-controls,
+.ja-page-numbers {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.ja-page-controls {
+  gap: 6px;
+  margin-inline-start: auto;
+}
+
+.ja-page-position,
+.ja-page-gap {
+  color: var(--ja-text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ja-page-controls > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ja-page-numbers {
+  gap: 4px;
+}
+
+.ja-app .ja-page-numbers > button {
+  min-width: var(--ja-control-height);
+  padding-inline: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ja-app .ja-page-numbers > [aria-current='page'] {
+  border-color: var(--ja-info-text);
+  background: var(--ja-primary-soft);
+  color: var(--ja-info-text);
+  font-weight: 600;
+}
+
+.ja-page-gap {
+  padding: 0 4px;
+}
+
+.ja-page-position {
+  display: none;
+}
+
+@container (width < 520px) {
+  .ja-page-numbers {
+    display: none;
+  }
+  .ja-page-position {
+    display: inline;
+  }
+}
+
+@media (max-width: 767px) {
+  .ja-bulk-tools {
+    width: 100%;
+  }
+}
