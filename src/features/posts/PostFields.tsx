@@ -56,7 +56,11 @@ export function PostFields({
             : undefined
         }
         value={draft[key]}
-        data-empty={type === 'datetime-local' && !draft[key] ? true : undefined}
+        data-empty={
+          type === 'datetime-local' && !draft[key]
+            ? l.formPlaceholder.dateTime
+            : undefined
+        }
         disabled={disabled}
         required={key !== 'linkUrl'}
         maxLength={key === 'title' ? 50 : undefined}

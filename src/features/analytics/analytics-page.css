@@ -17,6 +17,11 @@
 .ja-analytics-period .ja-choice-option {
   flex: 0 1 82px;
 }
+@media (max-width: 767px) {
+  .ja-analytics-period .ja-choice-option {
+    flex: 1 1 0;
+  }
+}
 .ja-analytics-content {
   container-type: inline-size;
 }

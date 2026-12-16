@@ -147,5 +147,14 @@
 @media (max-width: 767px) {
   .ja-bulk-tools {
     width: 100%;
+    justify-content: flex-end;
+  }
+  .ja-pagination {
+    column-gap: 10px;
+  }
+  @container (width < 520px) {
+    .ja-page-controls {
+      gap: clamp(6px, 50cqi - 144px, 14px);
+    }
   }
 }

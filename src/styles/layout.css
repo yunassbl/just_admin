@@ -290,33 +290,6 @@
 .ja-mobile-sidebar {
   padding: 16px 15px 20px;
 }
-.ja-mobile-account {
-  flex: none;
-  padding: 12px;
-  margin-bottom: 16px;
-  border: 1px solid var(--ja-border-card);
-  border-radius: 7px;
-  background: var(--ja-surface-subtle);
-  color: var(--ja-text);
-  overflow-wrap: anywhere;
-}
-.ja-mobile-account-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-top: 8px;
-}
-.ja-mobile-account-actions :is(a, button) {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 10px;
-  font-size: 12px;
-}
-.ja-mobile-account-actions a {
-  color: var(--ja-link);
-}
 .ja-mobile-sidebar nav a {
   min-height: 44px;
   color: var(--ja-text);
@@ -396,11 +369,40 @@
   background: var(--ja-surface);
 }
 @media (max-width: 767px) {
+  .ja-mobile-account {
+    flex: none;
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    padding: 16px 12px 12px;
+    margin-top: 16px;
+    border: 1px solid var(--ja-border-card);
+    border-radius: 10px;
+    background: var(--ja-surface-subtle);
+    color: var(--ja-text);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .ja-mobile-account strong {
+    font-size: 14px;
+  }
+  .ja-mobile-account small {
+    color: var(--ja-text-muted);
+    font-size: 12px;
+  }
+  .ja-dialog .ja-mobile-account button {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 10px;
+    padding: 0 10px;
+    font-size: 13px;
+  }
   .ja-heading-row {
-    flex-direction: column;
+    flex-wrap: wrap;
+    column-gap: 10px;
   }
   .ja-heading-actions {
     max-width: 100%;
-    justify-content: flex-start;
+    margin-inline-start: auto;
   }
 }

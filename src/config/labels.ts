@@ -113,6 +113,8 @@ export const labels = {
   signingIn: '로그인 중…',
   loading: '불러오는 중…',
   formPlaceholder: {
+    date: '날짜 선택',
+    dateTime: '날짜와 시간 선택',
     itemName: `${itemName} 입력`,
     name: '이름 입력',
     email: '예: name@example.com',

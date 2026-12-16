@@ -29,7 +29,9 @@ export function FilterInput({
           {...input}
           type={type === 'date' && value && !isDateOnly(value) ? 'text' : type}
           value={value}
-          data-empty={type === 'date' && !value ? true : undefined}
+          data-empty={
+            type === 'date' && !value ? l.formPlaceholder.date : undefined
+          }
           aria-label={label}
           aria-invalid={Boolean(error)}
           aria-describedby={

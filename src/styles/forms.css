@@ -522,6 +522,39 @@ input::-webkit-date-and-time-value {
   opacity: 0;
 }
 
+@supports (-webkit-touch-callout: none) {
+  /* iOS zooms the page when a text field smaller than 16px receives focus. */
+  :is(.ja-app, .ja-login, .ja-password, .ja-dialog)
+    :is(
+      input:not(
+          [type='checkbox'],
+          [type='radio'],
+          [type='file'],
+          [type='hidden']
+        ),
+      textarea,
+      select:not(.ja-list-select)
+    ),
+  .ja-data-table.ja-plan-table .ja-edit-field input {
+    font-size: 16px;
+  }
+
+  /* Native iOS date controls otherwise add their padding outside the field. */
+  .ja-app input:is([type='date'], [type='datetime-local']) {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .ja-app input[data-empty]::before {
+    content: attr(data-empty);
+    white-space: nowrap;
+  }
+  @media (max-width: 389px) {
+    .ja-app .ja-filter-range-fields input[type='date'] {
+      font-size: inherit;
+    }
+  }
+}
+
 @supports (-moz-appearance: none) {
   .ja-app input:is([type='date'], [type='datetime-local']) {
     padding-inline-end: var(--ja-calendar-inset);

@@ -49,7 +49,9 @@ export function ItemFields({
         id={`item-${key}`}
         type={type}
         value={draft[key]}
-        data-empty={type === 'date' && !draft[key] ? true : undefined}
+        data-empty={
+          type === 'date' && !draft[key] ? l.formPlaceholder.date : undefined
+        }
         placeholder={placeholders[key]}
         required={required}
         disabled={disabled}

@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { analyticsLabels as a } from '../../config/analyticsLabels';
@@ -45,6 +45,8 @@ function ChartPlot({
   const navigate = useNavigate();
   const [focusIndex, setFocusIndex] = useState<number | null>(null);
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
+  // A tap can leave the plot before the browser dispatches focus and click.
+  const pointedIndex = useRef<number | null>(null);
   const index = hoverIndex ?? focusIndex;
   const activeIndex = index !== null ? Math.min(index, rows.length - 1) : null;
   const active = activeIndex !== null ? rows[activeIndex] : null;
@@ -76,6 +78,11 @@ function ChartPlot({
   const announcement = active
     ? `${active.label} · ${value}${over ? ` · ${a.chart.overflow}` : ''}`
     : '';
+
+  function handlePoint(index: number) {
+    pointedIndex.current = index;
+    setHoverIndex(index);
+  }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const last = rows.length - 1;
@@ -121,12 +128,24 @@ function ChartPlot({
       aria-label={a.chart.name(title)}
       aria-describedby={instructionsId}
       tabIndex={0}
-      onFocus={() => setFocusIndex(0)}
+      onFocus={() => setFocusIndex(pointedIndex.current ?? 0)}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget))
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          pointedIndex.current = null;
           setFocusIndex(null);
+        }
       }}
-      onPointerLeave={() => setHoverIndex(null)}
+      onPointerLeave={(event) => {
+        if (event.pointerType === 'mouse') pointedIndex.current = null;
+        setHoverIndex(null);
+      }}
+      onPointerCancel={() => {
+        pointedIndex.current = null;
+        setHoverIndex(null);
+      }}
+      onClick={() => {
+        if (pointedIndex.current !== null) setFocusIndex(pointedIndex.current);
+      }}
       onKeyDown={handleKeyDown}
     >
       <span className="ja-sr-only" id={instructionsId}>
@@ -140,7 +159,7 @@ function ChartPlot({
           rows={rows}
           series={series}
           activeIndex={activeIndex}
-          onPoint={setHoverIndex}
+          onPoint={handlePoint}
           axisFormat={axisFormat}
         />
       ) : (
@@ -151,7 +170,7 @@ function ChartPlot({
           series={series[0]}
           total={total}
           activeIndex={activeIndex}
-          onPoint={setHoverIndex}
+          onPoint={handlePoint}
         />
       )}
       <div className="ja-chart-tooltip-slot" aria-hidden="true">

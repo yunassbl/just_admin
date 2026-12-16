@@ -91,7 +91,6 @@ export function SidebarNav({
           mobile ? 'ja-menu-scroll ja-mobile-sidebar' : 'ja-menu-scroll'
         }
       >
-        {mobile && mobileAccount}
         <nav ref={navRef} aria-label={menuLabel}>
           {navigation
             .filter((entry) => can(user, entry.permission))
@@ -122,6 +121,7 @@ export function SidebarNav({
               );
             })}
         </nav>
+        {mobile && mobileAccount}
         {!compact && copyright && (
           <small className="ja-sidebar-footer">{copyright}</small>
         )}

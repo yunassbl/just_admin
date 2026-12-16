@@ -115,8 +115,9 @@ export function AdminLayout({
         appRef={app}
         mobileAccount={
           <section className="ja-mobile-account" aria-label={l.account}>
-            {accountIdentity}
-            <div className="ja-mobile-account-actions">{logout}</div>
+            <strong>{user.name}</strong>
+            <small>{l.roles[user.role]}</small>
+            {logout}
           </section>
         }
       />
