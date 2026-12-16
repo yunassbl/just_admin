@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export const SIDEBAR_MOBILE_QUERY = '(max-width: 767px)';
+export const MOBILE_QUERY = '(max-width: 767px)';
 
 export function useMediaQuery(query: string, fallback = false): boolean {
   const [matches, setMatches] = useState(() => {

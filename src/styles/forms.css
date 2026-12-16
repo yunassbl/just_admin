@@ -1058,6 +1058,127 @@ input::-webkit-date-and-time-value {
   opacity: 0.5;
 }
 
+@media (max-width: 767px) {
+  .ja-app .ja-plan-table :is(th, td),
+  .ja-app .ja-plan-table tbody th[scope='row'] {
+    padding-inline: 6px;
+  }
+
+  :is(.ja-item-notes, .ja-item-attachments) > .ja-card-heading {
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  :is(.ja-item-notes, .ja-item-attachments) > .ja-card-heading h2 {
+    margin: 0;
+  }
+  :is(.ja-item-notes, .ja-item-attachments) > .ja-card-heading button {
+    min-height: var(--ja-control-height);
+    padding-block: 0;
+    font-size: 13px;
+  }
+
+  .ja-note > .ja-note-form {
+    margin-top: 14px;
+  }
+  :is(.ja-note-form, .ja-attachment-form) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+  }
+  :is(.ja-note-form, .ja-attachment-form) > .ja-edit-field {
+    display: contents;
+  }
+  :is(.ja-note-form, .ja-attachment-form) > *,
+  :is(.ja-note-form, .ja-attachment-form) > .ja-edit-field > * {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .ja-note-form .ja-edit-field > .ja-muted,
+  .ja-attachment-form .ja-edit-field > .ja-file-picker {
+    grid-column: 1;
+  }
+  .ja-note-form > .ja-note-actions,
+  .ja-attachment-form > .ja-attachment-actions {
+    grid-column: 2;
+    flex-wrap: nowrap;
+  }
+  /* Keep the hint and actions together, even with validation or stale data. */
+  .ja-note-form .ja-muted,
+  .ja-note-form > .ja-note-actions {
+    order: 1;
+  }
+  .ja-attachment-form > .ja-attachment-actions {
+    grid-row: 2;
+  }
+  :is(.ja-note-form, .ja-attachment-form) button {
+    min-height: var(--ja-field-height);
+    padding-block: 0;
+  }
+  .ja-file-picker {
+    display: flex;
+    width: 100%;
+  }
+  .ja-file-picker-button {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    min-height: var(--ja-field-height);
+    padding-block: 0;
+    border-style: dashed;
+    border-color: var(--ja-border-control);
+    background: var(--ja-field-bg);
+  }
+  .ja-note-list,
+  .ja-attachment-list {
+    margin: 18px 0 0;
+  }
+  :is(.ja-note-list, .ja-attachment-list):empty {
+    display: none;
+  }
+  :is(.ja-note-list, .ja-attachment-list) > :last-child > article {
+    padding-bottom: 0;
+  }
+  :is(.ja-item-notes, .ja-item-attachments) > p.ja-muted {
+    margin: 18px 0 0;
+    padding: 18px 12px;
+    border-radius: 8px;
+    background: var(--ja-surface-subtle);
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .ja-post-content:has(> .ja-file-picker) {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ja-post-content:has(> .ja-file-picker) > * {
+    margin: 0;
+  }
+  .ja-post-content:has(> .ja-file-picker) > label {
+    order: -2;
+  }
+  .ja-post-content > .ja-post-preview {
+    order: -1;
+    width: 100%;
+    max-width: 100%;
+    height: 220px;
+    padding: 12px;
+  }
+  .ja-post-file-meta > span {
+    flex: 1;
+    min-width: 0;
+  }
+}
+@media (max-width: 359px) {
+  :is(.ja-note-form, .ja-attachment-form) button,
+  .ja-attachment-form .ja-file-picker-button {
+    padding-inline: 7px;
+  }
+}
+
 .ja-post-table .ja-badge.is-scheduled {
   color: var(--ja-pending);
   background: var(--ja-pending-soft);

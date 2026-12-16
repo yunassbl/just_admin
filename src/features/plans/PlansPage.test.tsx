@@ -171,6 +171,21 @@ function submit() {
   fireEvent.submit(form);
 }
 
+function mobileViewport() {
+  const media = Object.assign(new EventTarget(), { matches: true });
+  vi.stubGlobal('matchMedia', () => media);
+  return (mobile: boolean) => {
+    media.matches = mobile;
+    act(() => {
+      media.dispatchEvent(new Event('change'));
+    });
+  };
+}
+
+function editorDialog() {
+  return screen.getByRole('dialog', { name: `${l.plans} ${l.catalog.edit}` });
+}
+
 let consoleError: MockInstance;
 beforeEach(() => {
   consoleError = vi.spyOn(console, 'error');
@@ -180,8 +195,117 @@ afterEach(() => {
     expect(consoleError).not.toHaveBeenCalled();
   } finally {
     consoleError.mockRestore();
+    vi.unstubAllGlobals();
     vi.restoreAllMocks();
   }
+});
+
+test('mobile edits validate in a single dialog and restore the saved row after one PATCH', async () => {
+  mobileViewport();
+  const page = fixture();
+  render(page.view());
+  await screen.findByText('기본 요금');
+  edit();
+  const editor = within(editorDialog());
+  expect(within(screen.getByRole('table')).queryByRole('textbox')).toBeNull();
+  expect(editor.getByLabelText(l.catalog.code)).toMatchObject({
+    disabled: true,
+    value: 'BASIC',
+  });
+  expect(document.activeElement).toBe(editor.getByLabelText(l.catalog.name));
+  change(l.catalog.name, '새 요금');
+  change(l.catalog.unitCost, '-1');
+  submit();
+  expect(editor.getByRole('alert')).toBeTruthy();
+  expect(document.activeElement).toBe(
+    editor.getByLabelText(l.catalog.unitCost)
+  );
+  expect(page.patches()).toHaveLength(0);
+  change(l.catalog.unitCost, '700');
+  fireEvent.click(editor.getByRole('button', { name: l.save }));
+  const editAgain = await screen.findByRole('button', { name: '새 요금 수정' });
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(document.activeElement).toBe(editAgain);
+  expect(page.patches()).toHaveLength(1);
+  expect(JSON.parse(String(page.patches()[0][1]?.body))).toEqual({
+    name: '새 요금',
+    unitPrice: 1000,
+    unitCost: 700,
+  });
+  expect(
+    toastAnnouncer('success').getByText(l.catalog.saveSuccess)
+  ).toBeTruthy();
+});
+
+test('mobile discard replaces the editor, restores the draft on cancel and returns focus on discard', async () => {
+  mobileViewport();
+  const page = fixture();
+  render(page.view());
+  await screen.findByText('추가 요금');
+  edit('PLUS');
+  change(l.catalog.name, '유지할 이름');
+  fireEvent.keyDown(editorDialog(), { key: 'Escape' });
+  const confirm = screen.getByRole('dialog');
+  expect(within(confirm).getByText(l.catalog.unsaved)).toBeTruthy();
+  fireEvent.click(within(confirm).getByRole('button', { name: l.cancel }));
+  const editor = within(editorDialog());
+  expect(screen.getAllByRole('dialog')).toHaveLength(1);
+  expect(editor.getByLabelText(l.catalog.name)).toMatchObject({
+    value: '유지할 이름',
+  });
+  expect(document.activeElement).toBe(editor.getByLabelText(l.catalog.name));
+  fireEvent.click(editor.getByRole('button', { name: l.cancel }));
+  fireEvent.click(
+    within(screen.getByRole('dialog')).getByRole('button', {
+      name: l.catalog.discard,
+    })
+  );
+  expect(screen.queryByRole('dialog')).toBeNull();
+  expect(document.activeElement).toBe(
+    screen.getByRole('button', { name: '추가 요금 수정' })
+  );
+  expect(page.patches()).toHaveLength(0);
+});
+
+test('changing viewport keeps the draft and shows a pending save failure inside the current mobile dialog', async () => {
+  const resize = mobileViewport();
+  const gate = deferred<Response>();
+  const page = fixture((request) =>
+    request.method === 'PATCH' ? gate.promise : undefined
+  );
+  render(page.view());
+  await screen.findByText('기본 요금');
+  edit();
+  change(l.catalog.name, '그대로');
+  resize(false);
+  expect(screen.queryByRole('dialog')).toBeNull();
+  const table = within(screen.getByRole('table'));
+  expect(table.getByLabelText(l.catalog.name)).toMatchObject({
+    value: '그대로',
+  });
+  change(l.catalog.unitPrice, '3400');
+  submit();
+  resize(true);
+  expect(editorDialog().getAttribute('aria-busy')).toBe('true');
+  fireEvent.keyDown(editorDialog(), { key: 'Escape' });
+  expect(screen.getAllByRole('dialog')).toHaveLength(1);
+  gate.resolve(
+    response(
+      { error: { code: 'DEMO_STORAGE_FULL', message: 'server failure' } },
+      507
+    )
+  );
+  const editor = within(editorDialog());
+  expect((await editor.findByRole('alert')).textContent).toBe(
+    messages.DEMO_STORAGE_FULL
+  );
+  expect(editor.getByLabelText(l.catalog.unitPrice)).toMatchObject({
+    value: '3400',
+    disabled: false,
+  });
+  expect(page.patches()).toHaveLength(1);
+  change(l.catalog.name, '다시 시도');
+  expect(editor.queryByRole('alert')).toBeNull();
 });
 
 test('saves one inline row, sends only mutable fields, and prevents duplicate submissions', async () => {

@@ -17,7 +17,9 @@ import type {
 } from '../../api/contracts';
 import { labels as l } from '../../config/labels';
 import { can } from '../../config/permissions';
+import { MOBILE_QUERY, useMediaQuery } from '../../shared/useMediaQuery';
 import { PageHeading } from '../../shared/ui/PageHeading';
+import { Modal } from '../../shared/ui/Modal';
 import { ConfirmDialog } from '../../shared/ui/ConfirmDialog';
 import { errorText, quiet } from '../../shared/ui/feedback';
 import { number } from '../../shared/ui/format';
@@ -41,7 +43,7 @@ interface Draft {
 interface FocusRequest {
   scope: string;
   id: number;
-  target: 'editor' | 'row' | 'invalid' | 'heading';
+  target: 'editor' | 'row' | 'invalid';
   after?: ListResponse<Plan>;
 }
 
@@ -77,6 +79,7 @@ export function PlansPage({
   const paused = useContext(ReadPauseContext);
   const notify = useNotify();
   const editable = can(user, 'plans.update');
+  const mobile = useMediaQuery(MOBILE_QUERY);
   const mounted = useMountedRef();
   const [reload, setReload] = useState(0);
   const state = useRead<ListResponse<Plan>>(api, '/plans', '', reload);
@@ -86,6 +89,7 @@ export function PlansPage({
   );
   const draftRef = useRef<Draft | null>(null);
   const [fields, setFields] = useState<Record<string, string>>({});
+  const [saveError, setSaveError] = useState('');
   const [busy, setBusy] = useState(false);
   const saving = useRef(false);
   const operation = useRef(0);
@@ -100,6 +104,7 @@ export function PlansPage({
     draftRef.current = null;
     setDraft(null);
     setFields({});
+    setSaveError('');
   }, []);
 
   useEffect(() => {
@@ -112,6 +117,19 @@ export function PlansPage({
     setDiscardRequest(null);
     notify.clear('plan.save');
   }, [api, paused, editable, scope, clearEditor, notify]);
+
+  // The editor can switch layouts while a save is in flight. A modal blocks toasts.
+  useLayoutEffect(() => {
+    if (!saveError || mobile || paused || !editable) return;
+    notify.error(saveError, 'plan.save');
+    setSaveError('');
+    if (document.activeElement === document.body) focusPageHeading();
+  }, [saveError, mobile, paused, editable, notify]);
+
+  useLayoutEffect(() => {
+    if (!mobile && document.activeElement === document.body)
+      nameInput.current?.focus();
+  }, [mobile]);
 
   useLayoutEffect(() => {
     const request = focus.current;
@@ -126,11 +144,6 @@ export function PlansPage({
       (request.after && state.data === request.after)
     )
       return;
-    if (request.target === 'heading') {
-      if (document.activeElement === document.body) focusPageHeading();
-      focus.current = null;
-      return;
-    }
     const target =
       request.target === 'editor'
         ? nameInput.current
@@ -175,17 +188,18 @@ export function PlansPage({
     focus.current = { scope, id: plan.id, target: 'editor' };
     setDraft(next);
     setFields({});
+    setSaveError('');
   };
 
   const requestEditorAction = (
     action: EditorAction,
-    trigger: HTMLButtonElement
+    trigger?: HTMLButtonElement
   ) => {
     if (saving.current || paused || (!editable && action.type !== 'refresh'))
       return;
     const current = draftRef.current;
     if (editable && current && changed(current)) {
-      trigger.focus();
+      trigger?.focus();
       setDiscardRequest({ action, draft: current });
       return;
     }
@@ -199,6 +213,7 @@ export function PlansPage({
     draftRef.current = next;
     setDraft(next);
     setFields((previous) => ({ ...previous, [key]: '' }));
+    setSaveError('');
   };
 
   const save = async (event: FormEvent) => {
@@ -211,6 +226,7 @@ export function PlansPage({
       unitCost: numeric(current.unitCost),
     };
     const invalid = validatePlan(input);
+    setSaveError('');
     setFields(invalid);
     if (Object.keys(invalid).length) {
       focus.current = { scope, id: current.original.id, target: 'invalid' };
@@ -241,13 +257,13 @@ export function PlansPage({
         return;
       }
       const fieldErrors = reason instanceof ApiError ? reason.fields ?? {} : {};
-      if (Object.keys(fieldErrors).length)
-        focus.current = { scope, id: current.original.id, target: 'invalid' };
       setFields(fieldErrors);
-      if (!['name', 'unitPrice', 'unitCost'].some((key) => fieldErrors[key])) {
-        focus.current = { scope, id: current.original.id, target: 'heading' };
-        notify.error(errorText(reason), 'plan.save');
-      } else notify.clear('plan.save');
+      if (['name', 'unitPrice', 'unitCost'].some((key) => fieldErrors[key])) {
+        focus.current = { scope, id: current.original.id, target: 'invalid' };
+        notify.clear('plan.save');
+      } else {
+        setSaveError(errorText(reason));
+      }
     } finally {
       if (mounted.current && operation.current === request) {
         saving.current = false;
@@ -265,7 +281,7 @@ export function PlansPage({
     const id = `plan-${draft.original.id}-${key}`;
     return (
       <label className="ja-edit-field" htmlFor={id}>
-        <span className="ja-sr-only">{label}</span>
+        <span className={mobile ? undefined : 'ja-sr-only'}>{label}</span>
         <input
           ref={key === 'name' ? nameInput : undefined}
           id={id}
@@ -313,7 +329,7 @@ export function PlansPage({
           retry={() => setReload((value) => value + 1)}
         />
         {state.data && (
-          <form ref={form} onSubmit={save} noValidate>
+          <form ref={mobile ? undefined : form} onSubmit={save} noValidate>
             <ResultsToolbar
               title={`${l.plans} ${l.itemList.list}`}
               total={state.data.data.length}
@@ -347,7 +363,7 @@ export function PlansPage({
                     <EmptyTableRow columns={editable ? 5 : 4} />
                   )}
                   {state.data.data.map((plan) => {
-                    const editing = draft?.original.id === plan.id;
+                    const editing = !mobile && draft?.original.id === plan.id;
                     return (
                       <tr
                         key={plan.id}
@@ -431,6 +447,46 @@ export function PlansPage({
           </form>
         )}
       </section>
+      {mobile && draft && editable && !paused && !discardRequest && (
+        <Modal
+          title={`${l.plans} ${l.catalog.edit}`}
+          visibleTitle={l.catalog.edit}
+          eyebrow={l.plans}
+          busy={busy}
+          onClose={() => requestEditorAction({ type: 'cancel' })}
+        >
+          <form ref={form} onSubmit={save} noValidate>
+            <div className="ja-edit-field">
+              <label htmlFor="plan-code">{l.catalog.code}</label>
+              <input id="plan-code" value={draft.original.code} disabled />
+            </div>
+            {field('name', l.catalog.name, 'text')}
+            {field('unitPrice', l.catalog.unitPrice, 'number')}
+            {field('unitCost', l.catalog.unitCost, 'number')}
+            {saveError && (
+              <p className="ja-error" role="alert">
+                {saveError}
+              </p>
+            )}
+            <div className="ja-dialog-actions">
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => requestEditorAction({ type: 'cancel' })}
+              >
+                {l.cancel}
+              </button>
+              <button
+                type="submit"
+                className="ja-primary"
+                disabled={busy || paused}
+              >
+                {l.save}
+              </button>
+            </div>
+          </form>
+        </Modal>
+      )}
       {discardRequest && discardRequest.draft === draft && dirty && !busy && (
         <ConfirmDialog
           title={l.catalog.discard}

@@ -1,12 +1,51 @@
 import type { DemoUploadFile, DemoUploadInput } from '../shared/uploads';
 
+/** Recover the upload from a browser-generated multipart body without decoding the file. */
+async function readFilePart(request: Request): Promise<File | undefined> {
+  const boundary = /;\s*boundary=(?:"([^"]+)"|([^;\s]+))/i.exec(
+    request.headers.get('content-type') ?? ''
+  );
+  if (!boundary) return undefined;
+  const delimiter = `--${boundary[1] ?? boundary[2]}`;
+  const bytes = new Uint8Array(await request.arrayBuffer());
+  // A single-byte encoding keeps delimiter offsets aligned with the original bytes.
+  const raw = new TextDecoder('latin1').decode(bytes);
+  let start = 0;
+  while (raw.startsWith(`${delimiter}\r\n`, start)) {
+    const head = start + delimiter.length + 2;
+    const split = raw.indexOf('\r\n\r\n', head);
+    let end = raw.indexOf(`\r\n${delimiter}`, head);
+    while (end !== -1) {
+      const after = end + 2 + delimiter.length;
+      if (raw.startsWith('\r\n', after) || raw.startsWith('--', after)) break;
+      end = raw.indexOf(`\r\n${delimiter}`, after);
+    }
+    if (split === -1 || end < split + 4) return undefined;
+    const header = new TextDecoder('utf-8', { fatal: true }).decode(
+      bytes.subarray(head, split)
+    );
+    const name =
+      /^content-disposition: *form-data; *name="file"; *filename="([^"\r\n]+)"/im.exec(
+        header
+      );
+    if (name)
+      return new File([bytes.subarray(split + 4, end)], name[1], {
+        type: /^content-type: *(.+)$/im.exec(header)?.[1].trim() ?? '',
+      });
+    start = end + 2;
+  }
+  return undefined;
+}
+
 /** Parse lazily so the API can reject credentials before consuming file bytes. */
 export async function readDemoMultipart(
-  request: Pick<Request, 'formData'>
+  request: Pick<Request, 'formData'> & Partial<Pick<Request, 'clone'>>
 ): Promise<DemoUploadInput> {
   const fields: Record<string, string> = Object.create(null);
   let form: FormData;
+  let copy: Request | undefined;
   try {
+    copy = request.clone?.();
     form = await request.formData();
   } catch {
     return {
@@ -27,7 +66,10 @@ export async function readDemoMultipart(
   if (purpose === undefined)
     fields.purpose = '업로드 용도를 하나만 지정해 주세요.';
 
-  const candidate = files.length === 1 ? files[0] : undefined;
+  let candidate = files.length === 1 ? files[0] : undefined;
+  // WebKit can return text for a file whose name contains non-Latin-1 characters.
+  if (typeof candidate === 'string' && copy)
+    candidate = await readFilePart(copy).catch(() => undefined);
   let file: DemoUploadFile | undefined;
   // FormData values can originate in another window; do not rely on File instanceof.
   if (

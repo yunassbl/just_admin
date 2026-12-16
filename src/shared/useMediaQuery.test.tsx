@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
-import { SIDEBAR_MOBILE_QUERY, useMediaQuery } from './useMediaQuery';
+import { MOBILE_QUERY, useMediaQuery } from './useMediaQuery';
 
 const originalMatchMedia = window.matchMedia;
 
@@ -12,7 +12,7 @@ afterEach(() => {
   });
 });
 
-function Probe({ query = SIDEBAR_MOBILE_QUERY, fallback = false }) {
+function Probe({ query = MOBILE_QUERY, fallback = false }) {
   return <output>{String(useMediaQuery(query, fallback))}</output>;
 }
 
@@ -79,7 +79,7 @@ test('resubscribes when the query changes and ignores changes from the previous 
   Object.defineProperty(window, 'matchMedia', {
     configurable: true,
     value: (query: string) =>
-      query === SIDEBAR_MOBILE_QUERY ? mobile.media : alternate.media,
+      query === MOBILE_QUERY ? mobile.media : alternate.media,
   });
   const { rerender } = render(<Probe />);
   rerender(<Probe query="(orientation: portrait)" />);

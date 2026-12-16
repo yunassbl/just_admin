@@ -10,7 +10,7 @@ import { AppRoutes } from './AppRoutes';
 import { NavigationNoticeProvider } from '../shared/routing/NavigationNotice';
 import { MenuBrand } from './MenuBrand';
 import { SidebarNav, sidebarId } from './SidebarNav';
-import { SIDEBAR_MOBILE_QUERY, useMediaQuery } from './useMediaQuery';
+import { MOBILE_QUERY, useMediaQuery } from '../shared/useMediaQuery';
 
 export function AdminLayout({
   api,
@@ -31,7 +31,7 @@ export function AdminLayout({
   });
   const app = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
-  const mobile = useMediaQuery(SIDEBAR_MOBILE_QUERY);
+  const mobile = useMediaQuery(MOBILE_QUERY);
   const [mobileOpen, setMobileOpen] = useState(false);
   const closeMenu = useCallback(() => setMobileOpen(false), []);
   const demoBadge = reset && (

@@ -339,7 +339,7 @@ export function ItemListPage({
                     </span>
                   )}
                   <label>
-                    {l.state}
+                    <span className="ja-bulk-label">{l.state}</span>
                     <select
                       className="ja-list-select"
                       aria-label={l.itemList.bulkStatus}
@@ -360,7 +360,12 @@ export function ItemListPage({
                     onClick={(event) => askToUpdateStatus(event.currentTarget)}
                     disabled={disabled || state.loading || !selected.length}
                   >
-                    {l.itemList.bulkAction}
+                    <span className="ja-bulk-full">
+                      {l.itemList.bulkAction}
+                    </span>
+                    <span className="ja-bulk-short" aria-hidden="true">
+                      {l.itemList.bulkActionShort(selected.length)}
+                    </span>
                   </button>
                 </div>
               )}

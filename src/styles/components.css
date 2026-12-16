@@ -62,7 +62,7 @@
   font-size: 18px;
   font-size: clamp(
     10px,
-    min(18cqi, calc(155cqi / var(--ja-stat-chars))),
+    min(18cqi, calc(155cqi / var(--ja-stat-shared, var(--ja-stat-chars)))),
     var(--ja-stat-max)
   );
   font-variant-numeric: tabular-nums;
@@ -373,6 +373,8 @@
   }
   .ja-kpis {
     --ja-stat-gap: 10px;
+    --ja-stat-max: 22px;
+    --ja-stat-shared: var(--ja-stat-longest);
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .ja-kpis.is-compact > .ja-card {
@@ -388,6 +390,46 @@
   }
   .ja-usage strong {
     grid-column: 2;
+  }
+  .ja-log {
+    display: grid;
+    grid-template-columns: 6.75rem minmax(0, 1fr);
+    padding: 0;
+    gap: 0 12px;
+    border: 1px solid var(--ja-border-divider);
+    border-top-width: 0;
+  }
+  .ja-recent-logs-heading + .ja-log {
+    border-top-width: 1px;
+    border-radius: 8px 8px 0 0;
+  }
+  .ja-log:last-child {
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+  }
+  .ja-log time {
+    grid-row: 1 / 3;
+    align-content: center;
+    padding: 12px;
+    border-inline-end: 1px solid var(--ja-border-divider);
+    background: var(--ja-surface-subtle);
+    border-top-left-radius: inherit;
+    border-bottom-left-radius: inherit;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: nowrap;
+  }
+  .ja-log time span {
+    display: block;
+  }
+  .ja-log strong {
+    align-self: end;
+    padding: 12px 12px 3px 0;
+  }
+  .ja-log > span {
+    padding: 0 12px 12px 0;
+    color: var(--ja-text-muted);
+    overflow-wrap: anywhere;
   }
 }
 @media (max-width: 650px) {

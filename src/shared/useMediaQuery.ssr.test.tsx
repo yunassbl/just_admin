@@ -1,9 +1,9 @@
 /** @vitest-environment node */
 import { renderToString } from 'react-dom/server';
-import { SIDEBAR_MOBILE_QUERY, useMediaQuery } from './useMediaQuery';
+import { MOBILE_QUERY, useMediaQuery } from './useMediaQuery';
 
 function Probe({ fallback = false }) {
-  return <span>{String(useMediaQuery(SIDEBAR_MOBILE_QUERY, fallback))}</span>;
+  return <span>{String(useMediaQuery(MOBILE_QUERY, fallback))}</span>;
 }
 
 test('renders without window using the requested server fallback', () => {

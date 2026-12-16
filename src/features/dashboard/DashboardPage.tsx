@@ -118,11 +118,21 @@ export function Dashboard({
               </div>
               {data.recentLogs.map((log) => {
                 const loggedAt = date(log.createdAt);
+                const dateEnd = loggedAt.lastIndexOf('. ') + 1;
                 const actor = log.actorName || '-';
                 const request = `${log.method} ${log.path}`;
                 return (
                   <div className="ja-log" key={log.id}>
-                    <time title={loggedAt}>{loggedAt}</time>
+                    <time dateTime={log.createdAt} title={loggedAt}>
+                      {dateEnd ? (
+                        <>
+                          {loggedAt.slice(0, dateEnd)}{' '}
+                          <span>{loggedAt.slice(dateEnd + 1)}</span>
+                        </>
+                      ) : (
+                        loggedAt
+                      )}
+                    </time>
                     <strong title={actor}>{actor}</strong>
                     <span title={request}>{request}</span>
                   </div>

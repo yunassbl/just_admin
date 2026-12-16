@@ -44,6 +44,10 @@
   font-size: 13px;
 }
 
+.ja-bulk-short {
+  display: none;
+}
+
 .ja-app .ja-bulk-tools label {
   display: inline-flex;
   align-items: center;
@@ -145,9 +149,37 @@
 }
 
 @media (max-width: 767px) {
+  .ja-results-toolbar:has(.ja-bulk-tools) {
+    gap: 8px;
+  }
+  .ja-results-toolbar:has(.ja-bulk-tools) .ja-results-info {
+    white-space: nowrap;
+  }
   .ja-bulk-tools {
-    width: 100%;
+    margin-inline-start: auto;
     justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .ja-bulk-label {
+    display: none;
+  }
+  .ja-results-selection,
+  .ja-bulk-full {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ja-bulk-short {
+    display: inline;
+  }
+  .ja-app .ja-bulk-tools .ja-list-select {
+    width: 4.5rem;
+    padding-inline: 10px 26px;
+    background-position: right 8px center;
   }
   .ja-pagination {
     column-gap: 10px;
@@ -156,5 +188,17 @@
     .ja-page-controls {
       gap: clamp(6px, 50cqi - 144px, 14px);
     }
+  }
+}
+
+@media (min-width: 375px) and (max-width: 389px) {
+  .ja-app .ja-bulk-tools button {
+    padding-inline: 7px;
+  }
+}
+
+@media (max-width: 374px) {
+  .ja-bulk-tools {
+    width: 100%;
   }
 }

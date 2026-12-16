@@ -259,6 +259,7 @@ export const labels = {
     perPageOption: (count: number | string) => `${count}개씩 보기`,
     bulkStatus: '변경할 상태',
     bulkAction: '선택 상태 변경',
+    bulkActionShort: (count: number) => (count ? `${count}개 변경` : '변경'),
     selectPage: '현재 페이지 전체 선택',
     selectRow: '선택',
     extra: '추가 정보',
