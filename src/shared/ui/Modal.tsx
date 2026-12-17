@@ -3,6 +3,7 @@ import type { ReactNode, RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { labels as l } from '../../config/labels';
 import { useNotify } from './Toast';
+import { useIosDialog } from './useIosDialog';
 
 let nextDialogId = 0;
 
@@ -28,6 +29,7 @@ export function Modal({
   const [titleId] = useState(() => `ja-dialog-${++nextDialogId}`);
   const descriptionId =
     description != null ? `${titleId}-description` : undefined;
+  const backdrop = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLElement>(null);
   const close = useRef(onClose);
   const pending = useRef(busy);
@@ -36,9 +38,11 @@ export function Modal({
   close.current = onClose;
   pending.current = busy;
   useLayoutEffect(block, [block]);
+  useIosDialog(drawer ? null : backdrop);
 
   useLayoutEffect(() => {
     const origin = document.activeElement;
+    const touch = window.matchMedia?.('(pointer: coarse)').matches;
     const background = backgroundRef?.current;
     const backgroundWasInert = background?.hasAttribute('inert');
     background?.setAttribute('inert', '');
@@ -56,10 +60,13 @@ export function Modal({
           !node.closest('[hidden],[inert]')
       );
     const focusFirst = () => {
-      const firstInput = focusable().find((node) =>
+      const nodes = focusable();
+      const firstInput = nodes.find((node) =>
         node.matches('input,select,textarea')
       );
-      (firstInput ?? focusable()[0] ?? dialog.current)?.focus();
+      // Focusing a field on touch would cover the dialog with the keyboard.
+      if (firstInput && touch) dialog.current?.focus({ preventScroll: true });
+      else (firstInput ?? nodes[0] ?? dialog.current)?.focus();
     };
     focusFirst();
     const keydown = (event: KeyboardEvent) => {
@@ -98,7 +105,11 @@ export function Modal({
       document.removeEventListener('focusin', containFocus);
       document.body.style.overflow = previousOverflow;
       if (!backgroundWasInert) background?.removeAttribute('inert');
-      if (origin instanceof HTMLElement && origin.isConnected) origin.focus();
+      if (origin instanceof HTMLElement && origin.isConnected) {
+        // iOS can focus the whole table instead of the tapped row button.
+        if (touch) origin.focus({ preventScroll: true });
+        else origin.focus();
+      }
     };
   }, [backgroundRef]);
 
@@ -114,6 +125,7 @@ export function Modal({
   );
   return createPortal(
     <div
+      ref={backdrop}
       className={drawer ? 'ja-dialog-backdrop is-drawer' : 'ja-dialog-backdrop'}
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !busy) {

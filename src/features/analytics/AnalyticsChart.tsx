@@ -79,9 +79,16 @@ function ChartPlot({
     ? `${active.label} · ${value}${over ? ` · ${a.chart.overflow}` : ''}`
     : '';
 
-  function handlePoint(index: number) {
+  function handlePoint(index: number, pointerType: string) {
+    // WebKit can synthesize a mouse enter at the last tap location after scrolling.
+    if (
+      pointerType === 'mouse' &&
+      window.matchMedia?.('(pointer: coarse) and (any-hover: none)').matches
+    )
+      return;
     pointedIndex.current = index;
-    setHoverIndex(index);
+    // Touch may turn into a scroll. Wait for a completed tap to select.
+    if (pointerType !== 'touch') setHoverIndex(index);
   }
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -173,7 +180,11 @@ function ChartPlot({
           onPoint={handlePoint}
         />
       )}
-      <div className="ja-chart-tooltip-slot" aria-hidden="true">
+      <div
+        className="ja-chart-tooltip-slot"
+        data-kind={kind}
+        aria-hidden="true"
+      >
         {active && (
           <p className="ja-chart-tooltip">
             <strong>{value}</strong> · {active.label}

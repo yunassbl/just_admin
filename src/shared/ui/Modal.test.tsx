@@ -32,6 +32,30 @@ function openModal() {
   };
 }
 
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+test.each(['coarse', 'fine'])(
+  'a %s pointer gets the appropriate initial focus and closes without scrolling the page',
+  (pointer) => {
+    vi.stubGlobal('matchMedia', (query: string) => ({
+      matches: query === `(pointer: ${pointer})`,
+    }));
+    render(<Harness />);
+    const { dialog, trigger } = openModal();
+    const input = within(dialog).getByLabelText('첫 입력');
+    expect(document.activeElement).toBe(pointer === 'coarse' ? dialog : input);
+    const restore = vi.spyOn(trigger, 'focus');
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    if (pointer === 'coarse')
+      expect(restore).toHaveBeenCalledWith({ preventScroll: true });
+    else expect(restore).toHaveBeenCalledWith();
+    expect(document.activeElement).toBe(trigger);
+  }
+);
+
 test('announces the dialog, focuses the first enabled input, and traps keyboard and external focus', () => {
   render(<Harness />);
   const { dialog } = openModal();

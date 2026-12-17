@@ -43,7 +43,7 @@ export function TimeChart({
   rows: readonly ChartRow[];
   series: readonly ChartSeries[];
   activeIndex: number | null;
-  onPoint: (index: number) => void;
+  onPoint: (index: number, pointerType: string) => void;
   axisFormat?: (value: number) => string;
 }) {
   const wrapper = useRef<HTMLDivElement>(null);
@@ -208,7 +208,7 @@ export function TimeChart({
             width={columnWidth}
             height={baseline - top}
             fill="transparent"
-            onPointerEnter={() => onPoint(index)}
+            onPointerEnter={(event) => onPoint(index, event.pointerType)}
           />
         ))}
       </svg>

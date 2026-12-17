@@ -68,6 +68,8 @@
 
 .ja-chart-plot {
   position: relative;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   min-width: 0;
   border-radius: 7px;
   scroll-margin-block: calc(var(--ja-topbar-height) + 20px) 20px;
@@ -123,6 +125,18 @@
 .ja-chart-tooltip-slot {
   min-height: 38px;
   padding-top: 8px;
+}
+
+@media (max-width: 767px) {
+  .ja-chart-tooltip-slot {
+    min-height: 42px;
+  }
+  /* Long totals and usage warnings can wrap on the narrowest phones. */
+  @container (width < 300px) {
+    .ja-chart-tooltip-slot:is([data-kind='stacked'], [data-kind='gauge']) {
+      min-height: 60px;
+    }
+  }
 }
 
 .ja-chart-tooltip {

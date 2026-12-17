@@ -16,6 +16,7 @@ import { createSessionStore } from '../../auth/session';
 import { labels as l } from '../../config/labels';
 import { messages } from '../../config/messages';
 import { ReadPauseContext } from '../../shared/ui/ReadPauseContext';
+import { MOBILE_QUERY } from '../../shared/useMediaQuery';
 import { toastAnnouncer } from '../../test/toastAnnouncer';
 import { PlansPage } from './PlansPage';
 
@@ -173,7 +174,9 @@ function submit() {
 
 function mobileViewport() {
   const media = Object.assign(new EventTarget(), { matches: true });
-  vi.stubGlobal('matchMedia', () => media);
+  vi.stubGlobal('matchMedia', (query: string) =>
+    query === MOBILE_QUERY ? media : { matches: query === '(pointer: coarse)' }
+  );
   return (mobile: boolean) => {
     media.matches = mobile;
     act(() => {
@@ -212,7 +215,7 @@ test('mobile edits validate in a single dialog and restore the saved row after o
     disabled: true,
     value: 'BASIC',
   });
-  expect(document.activeElement).toBe(editor.getByLabelText(l.catalog.name));
+  expect(document.activeElement).toBe(editorDialog());
   change(l.catalog.name, '새 요금');
   change(l.catalog.unitCost, '-1');
   submit();
@@ -253,7 +256,7 @@ test('mobile discard replaces the editor, restores the draft on cancel and retur
   expect(editor.getByLabelText(l.catalog.name)).toMatchObject({
     value: '유지할 이름',
   });
-  expect(document.activeElement).toBe(editor.getByLabelText(l.catalog.name));
+  expect(document.activeElement).toBe(editorDialog());
   fireEvent.click(editor.getByRole('button', { name: l.cancel }));
   fireEvent.click(
     within(screen.getByRole('dialog')).getByRole('button', {

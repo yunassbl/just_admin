@@ -125,7 +125,8 @@
   display: grid;
   place-items: center;
   overflow-y: auto;
-  padding: 24px;
+  --ja-dialog-gap: 24px;
+  padding: var(--ja-dialog-gap);
   background: var(--ja-overlay);
 }
 
@@ -394,11 +395,24 @@ input[type='password']:not(:placeholder-shown) {
 
 @media (max-width: 540px) {
   .ja-dialog-backdrop {
-    padding: 12px;
+    --ja-dialog-gap: 12px;
   }
 
   .ja-dialog {
     max-height: calc(100dvh - 24px);
+  }
+}
+
+/* On iOS the backdrop scrolls the dialog, so every field stays reachable. */
+@supports (-webkit-touch-callout: none) {
+  .ja-dialog-backdrop:not(.is-drawer) {
+    overscroll-behavior: contain;
+    padding-block: calc(var(--ja-dialog-gap) + var(--ja-covered-top, 0px))
+      calc(var(--ja-dialog-gap) + var(--ja-covered-bottom, 0px));
+  }
+  .ja-dialog:not(.is-drawer) {
+    max-height: none;
+    overflow: visible;
   }
 }
 

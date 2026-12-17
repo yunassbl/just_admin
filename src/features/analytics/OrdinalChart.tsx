@@ -67,7 +67,7 @@ export function OrdinalChart({
   series: ChartSeries;
   total: number;
   activeIndex: number | null;
-  onPoint: (index: number) => void;
+  onPoint: (index: number, pointerType: string) => void;
 }) {
   const gauge = kind === 'gauge';
   const max = Math.max(1, ...rows.map((row) => row.values[0]));
@@ -87,7 +87,7 @@ export function OrdinalChart({
               className="ja-chart-segment"
               data-chart-color={row.color ?? '1'}
               data-current={activeIndex === index || undefined}
-              onPointerEnter={() => onPoint(index)}
+              onPointerEnter={(event) => onPoint(index, event.pointerType)}
               style={{ flexGrow: value }}
             >
               <span className="ja-chart-segment-value">
@@ -113,7 +113,7 @@ export function OrdinalChart({
             key={`${row.label}-${index}`}
             className={gauge ? 'ja-chart-bar' : 'ja-chart-bar is-ranked'}
             data-current={activeIndex === index || undefined}
-            onPointerEnter={() => onPoint(index)}
+            onPointerEnter={(event) => onPoint(index, event.pointerType)}
           >
             <span className={row.mono ? 'ja-chart-mono' : undefined}>
               <ChartRowLabel row={row} tabIndex={-1} />

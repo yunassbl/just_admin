@@ -134,7 +134,13 @@ export function PlansPage({
   useLayoutEffect(() => {
     const request = focus.current;
     if (!request) return;
-    if (request.scope !== scope || paused || !editable) {
+    // The dialog chooses its own first focus.
+    if (
+      request.scope !== scope ||
+      paused ||
+      !editable ||
+      (mobile && request.target === 'editor')
+    ) {
       focus.current = null;
       return;
     }
@@ -155,7 +161,17 @@ export function PlansPage({
     if (!target || target.disabled) return;
     target.focus();
     if (document.activeElement === target) focus.current = null;
-  }, [scope, paused, editable, busy, state.loading, state.data, draft, fields]);
+  }, [
+    scope,
+    mobile,
+    paused,
+    editable,
+    busy,
+    state.loading,
+    state.data,
+    draft,
+    fields,
+  ]);
 
   const applyEditorAction = (action: EditorAction) => {
     if (saving.current || paused || (!editable && action.type !== 'refresh'))
