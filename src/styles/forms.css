@@ -837,12 +837,20 @@ input::-webkit-date-and-time-value {
   overflow-wrap: anywhere;
 }
 
-.ja-note-list {
+.ja-note-list,
+.ja-attachment-list {
   list-style: none;
   padding: 0;
-  margin: 0 0 24px;
+  margin: 18px 0 0;
 }
-.ja-note {
+:is(.ja-note-list, .ja-attachment-list):empty {
+  display: none;
+}
+:is(.ja-note-list, .ja-attachment-list) > :last-child > article {
+  padding-bottom: 0;
+}
+.ja-note,
+.ja-attachment {
   border-top: 1px solid var(--ja-border-divider);
   padding: 18px 0;
 }
@@ -863,7 +871,8 @@ input::-webkit-date-and-time-value {
   line-height: 1.7;
   margin: 12px 0;
 }
-.ja-note-actions {
+.ja-note-actions,
+.ja-attachment-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -888,15 +897,6 @@ input::-webkit-date-and-time-value {
   color: var(--ja-text-muted);
 }
 
-.ja-attachment-list {
-  list-style: none;
-  padding: 0;
-  margin: 24px 0 0;
-}
-.ja-attachment {
-  border-top: 1px solid var(--ja-border-divider);
-  padding: 18px 0;
-}
 .ja-attachment-meta {
   display: flex;
   flex-wrap: wrap;
@@ -910,13 +910,6 @@ input::-webkit-date-and-time-value {
 .ja-attachment-meta a {
   color: var(--ja-link);
   font-size: 14px;
-}
-.ja-attachment-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-  margin-top: 12px;
 }
 .ja-attachment-form input[type='file'] {
   min-width: 0;
@@ -1034,7 +1027,8 @@ input::-webkit-date-and-time-value {
 
 .ja-file-picker {
   position: relative;
-  display: inline-flex;
+  display: flex;
+  width: 100%;
   max-width: 100%;
 }
 .ja-app .ja-file-picker > input {
@@ -1049,12 +1043,18 @@ input::-webkit-date-and-time-value {
   cursor: pointer;
 }
 .ja-file-picker-button {
-  display: block;
-  padding: 10px 14px;
-  border: 1px solid var(--ja-border-button);
+  flex: 1;
+  display: grid;
+  place-items: center;
+  min-height: var(--ja-field-height);
+  padding: 0 14px;
+  border: 1px dashed var(--ja-border-control);
   border-radius: 7px;
-  background: var(--ja-surface);
+  background: var(--ja-field-bg);
   color: var(--ja-text);
+}
+.ja-file-picker-drop {
+  display: none;
 }
 .ja-file-picker + small {
   display: block;
@@ -1072,95 +1072,219 @@ input::-webkit-date-and-time-value {
   opacity: 0.5;
 }
 
+:is(.ja-item-notes, .ja-item-attachments) > .ja-card-heading {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+:is(.ja-item-notes, .ja-item-attachments) > .ja-card-heading h2 {
+  margin: 0;
+}
+:is(.ja-item-notes, .ja-item-attachments) > .ja-card-heading button {
+  min-height: var(--ja-control-height);
+  padding-block: 0;
+  font-size: 13px;
+}
+:is(.ja-item-notes, .ja-item-attachments) > p.ja-muted {
+  margin: 18px 0 0;
+  padding: 18px 12px;
+  border-radius: 8px;
+  background: var(--ja-surface-subtle);
+  text-align: center;
+}
+
+.ja-note-form,
+.ja-attachment-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+}
+:is(.ja-note-form, .ja-attachment-form) > .ja-edit-field {
+  display: contents;
+}
+:is(.ja-note-form, .ja-attachment-form) > *,
+:is(.ja-note-form, .ja-attachment-form) > .ja-edit-field > * {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+/* Keep hints and actions together after validation messages. */
+.ja-note-form .ja-edit-field > .ja-muted {
+  grid-column: 1;
+  order: 1;
+}
+.ja-note-form > .ja-note-actions,
+.ja-attachment-form > .ja-attachment-actions {
+  grid-column: -2 / -1;
+  flex-wrap: nowrap;
+}
+.ja-note-form > .ja-note-actions {
+  order: 1;
+}
+:is(.ja-note-form, .ja-attachment-form) button {
+  min-height: var(--ja-field-height);
+  padding-block: 0;
+}
+.ja-post-file-meta > span {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .ja-file-picker-button {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: center;
+    gap: 4px 8px;
+    min-height: 92px;
+    padding-block: 10px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .ja-file-picker-button::before {
+    content: '';
+    width: 20px;
+    height: 20px;
+    margin-right: 2px;
+    background: var(--ja-link);
+    mask: var(--ja-upload-icon) center / contain no-repeat;
+  }
+  .ja-file-picker-drop {
+    display: inline;
+    color: var(--ja-text-muted);
+    font-weight: 400;
+  }
+  .ja-file-picker > input:enabled:hover + .ja-file-picker-button,
+  .ja-file-picker[data-dragging] > .ja-file-picker-button {
+    border-color: var(--ja-link);
+    background: var(--ja-primary-soft);
+  }
+
+  .ja-post-content:has(> .ja-file-picker) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    column-gap: 24px;
+  }
+  .ja-post-content > .ja-file-picker > .ja-file-picker-button {
+    min-height: 132px;
+  }
+  .ja-post-content > .ja-post-file-meta {
+    margin: 10px 0 0;
+  }
+  .ja-post-content:has(> .ja-post-preview) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ja-post-content:has(> .ja-post-preview) > label {
+    grid-column: 1 / -1;
+  }
+  .ja-post-content:has(> .ja-post-preview) > :not(label, img) {
+    grid-column: 2;
+  }
+  .ja-post-content > .ja-post-preview {
+    grid-column: 1;
+    /* Span the picker, hint, optional error and file details. */
+    grid-row: 2 / span 4;
+    width: 100%;
+    max-width: none;
+    /* Let the controls determine the height even for portrait images. */
+    height: 0;
+    min-height: 100%;
+    max-height: none;
+    padding: 12px;
+  }
+
+  :is(.ja-item-notes, .ja-item-attachments) > .ja-card-heading {
+    margin-bottom: 18px;
+  }
+  :is(.ja-item-notes, .ja-item-attachments) > p.ja-muted {
+    margin-top: 22px;
+    padding-block: 22px;
+  }
+  .ja-note-form textarea {
+    display: block;
+    background: var(--ja-field-bg);
+  }
+  .ja-note-form,
+  .ja-attachment-form {
+    gap: 12px;
+  }
+  :is(.ja-note-form, .ja-attachment-form) button {
+    min-height: var(--ja-control-height);
+  }
+  .ja-attachment-form .ja-edit-field > .ja-muted {
+    order: 1;
+    grid-column: 1 / -2;
+  }
+  .ja-attachment-form > .ja-attachment-actions {
+    order: 1;
+  }
+  .ja-attachment-form:has(> .ja-attachment-preview) {
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+  }
+  .ja-attachment-form > .ja-attachment-meta:has(+ .ja-attachment-preview) {
+    grid-column: 2 / -1;
+    grid-row: 3;
+  }
+  .ja-attachment-form > .ja-attachment-preview {
+    grid-column: 1;
+    grid-row: 3;
+    width: 96px;
+    height: 64px;
+    padding: 6px;
+  }
+
+  .ja-note-list,
+  .ja-attachment-list {
+    margin-top: 22px;
+  }
+  .ja-note,
+  .ja-attachment {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px 16px;
+    padding: 16px 0;
+  }
+  .ja-note > .ja-note-content {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .ja-note > .ja-note-form {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+  }
+  .ja-note > .ja-note-actions,
+  .ja-attachment > .ja-attachment-actions {
+    grid-row: 1;
+    grid-column: 2;
+    margin: 0;
+  }
+  .ja-note > .ja-note-actions button,
+  .ja-attachment > .ja-attachment-actions button {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+
 @media (max-width: 767px) {
   .ja-app .ja-plan-table :is(th, td),
   .ja-app .ja-plan-table tbody th[scope='row'] {
     padding-inline: 6px;
   }
 
-  :is(.ja-item-notes, .ja-item-attachments) > .ja-card-heading {
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 16px;
-  }
-  :is(.ja-item-notes, .ja-item-attachments) > .ja-card-heading h2 {
-    margin: 0;
-  }
-  :is(.ja-item-notes, .ja-item-attachments) > .ja-card-heading button {
-    min-height: var(--ja-control-height);
-    padding-block: 0;
-    font-size: 13px;
-  }
-
   .ja-note > .ja-note-form {
     margin-top: 14px;
   }
-  :is(.ja-note-form, .ja-attachment-form) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 10px;
-  }
-  :is(.ja-note-form, .ja-attachment-form) > .ja-edit-field {
-    display: contents;
-  }
-  :is(.ja-note-form, .ja-attachment-form) > *,
-  :is(.ja-note-form, .ja-attachment-form) > .ja-edit-field > * {
-    grid-column: 1 / -1;
-    margin: 0;
-  }
-  .ja-note-form .ja-edit-field > .ja-muted,
   .ja-attachment-form .ja-edit-field > .ja-file-picker {
     grid-column: 1;
-  }
-  .ja-note-form > .ja-note-actions,
-  .ja-attachment-form > .ja-attachment-actions {
-    grid-column: 2;
-    flex-wrap: nowrap;
-  }
-  /* Keep the hint and actions together, even with validation or stale data. */
-  .ja-note-form .ja-muted,
-  .ja-note-form > .ja-note-actions {
-    order: 1;
   }
   .ja-attachment-form > .ja-attachment-actions {
     grid-row: 2;
   }
-  :is(.ja-note-form, .ja-attachment-form) button {
-    min-height: var(--ja-field-height);
-    padding-block: 0;
-  }
-  .ja-file-picker {
-    display: flex;
-    width: 100%;
-  }
-  .ja-file-picker-button {
-    flex: 1;
-    display: grid;
-    place-items: center;
-    min-height: var(--ja-field-height);
-    padding-block: 0;
-    border-style: dashed;
-    border-color: var(--ja-border-control);
-    background: var(--ja-field-bg);
-  }
-  .ja-note-list,
-  .ja-attachment-list {
-    margin: 18px 0 0;
-  }
-  :is(.ja-note-list, .ja-attachment-list):empty {
-    display: none;
-  }
-  :is(.ja-note-list, .ja-attachment-list) > :last-child > article {
-    padding-bottom: 0;
-  }
   :is(.ja-item-notes, .ja-item-attachments) > p.ja-muted {
-    margin: 18px 0 0;
-    padding: 18px 12px;
-    border-radius: 8px;
-    background: var(--ja-surface-subtle);
     font-size: 13px;
-    text-align: center;
   }
 
   .ja-post-content:has(> .ja-file-picker) {
@@ -1180,10 +1304,6 @@ input::-webkit-date-and-time-value {
     max-width: 100%;
     height: 220px;
     padding: 12px;
-  }
-  .ja-post-file-meta > span {
-    flex: 1;
-    min-width: 0;
   }
 }
 @media (max-width: 359px) {
